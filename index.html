@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Letter Keyboard Visualizer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f0e17;
+      font-family: sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: 500px;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 180px;
+      background: linear-gradient(145deg, #887ef6, #AFA9EC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .stats {
+      position: absolute;
+      top: 20px;
+      font-size: 14px;
+      opacity: 0.7;
+      display: flex;
+      gap: 20px;
+    }
+
+    .history {
+      position: absolute;
+      bottom: 20px;
+      width: 90%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      max-height: 120px;
+      
+    }
+
+    .key {
+      padding: 5px 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 6px;
+      font-size: 12px;
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="stats">
+    <div>WPM: <span id="wpm">0</span></div>
+    <div>Keys: <span id="count">0</span></div>
+  </div>
+
+  <div class="letter">A</div>
+
+  <div class="history"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
